@@ -1,0 +1,454 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0d0d0d;--gold:#c8922a;--rule:#1e1e1e;--white:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--white);line-height:1.6}
+.portfolio{max-width:900px;margin:0 auto;padding:0 0 60px}
+
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 32px;border-bottom:1px solid #1e1e1e;position:sticky;top:0;background:var(--ink);z-index:100}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--white)}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{color:#777;font-size:11px;font-weight:500;text-decoration:none;letter-spacing:0.8px;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--ink);padding:8px 16px;border-radius:2px;font-size:11px;font-weight:500;text-decoration:none;letter-spacing:0.5px;text-transform:uppercase}
+
+/* HERO */
+.hero{padding:72px 32px 56px;border-bottom:1px solid #1e1e1e}
+.hero-tag{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.hero-tag-line{width:32px;height:1px;background:var(--gold)}
+.hero-tag-text{color:var(--gold);font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(40px,7vw,68px);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:24px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{color:#888;font-size:15px;font-weight:300;max-width:540px;line-height:1.9;margin-bottom:36px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.btn-primary{background:var(--white);color:var(--ink);padding:13px 28px;border-radius:2px;font-size:13px;font-weight:500;text-decoration:none}
+.btn-outline{border:1px solid #333;color:var(--white);padding:12px 28px;border-radius:2px;font-size:13px;text-decoration:none;transition:border-color 0.2s,color 0.2s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{background:rgba(200,146,42,0.12);border:1px solid rgba(200,146,42,0.35);color:var(--gold);padding:12px 28px;border-radius:2px;font-size:13px;text-decoration:none}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #1e1e1e}
+.kpi{padding:28px 0;border-right:1px solid #1e1e1e;text-align:center}
+.kpi:last-child{border-right:none}
+.kpi-val{font-family:'DM Mono',monospace;font-size:26px;font-weight:500;color:var(--white);margin-bottom:5px}
+.kpi-val span{color:var(--gold)}
+.kpi-label{font-size:10px;color:#555;text-transform:uppercase;letter-spacing:1.2px}
+
+/* SECTION */
+.section{padding:60px 32px;border-bottom:1px solid #1e1e1e;scroll-margin-top:64px}
+.section-header{display:flex;align-items:center;gap:18px;margin-bottom:44px}
+.section-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:2px}
+.section-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--white)}
+.section-line{flex:1;height:1px;background:#1e1e1e}
+
+/* DASHBOARD */
+.dash-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1e1e1e;border:1px solid #1e1e1e;margin-bottom:44px}
+.dash-card{background:var(--ink);padding:26px 22px}
+.dash-card-label{font-size:10px;color:#555;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.dash-card-val{font-family:'DM Mono',monospace;font-size:24px;color:var(--white);margin-bottom:8px}
+.dash-card-val .accent{color:var(--gold)}
+.dash-card-sub{font-size:12px;color:#555;line-height:1.7}
+.badge{display:inline-block;padding:2px 8px;border-radius:1px;font-size:10px;font-weight:500;letter-spacing:0.5px;margin-left:6px;vertical-align:middle}
+.badge-live{background:rgba(200,146,42,0.15);color:var(--gold);border:1px solid rgba(200,146,42,0.3)}
+.badge-done{background:#141414;color:#444;border:1px solid #222}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1e1e1e;border:1px solid #1e1e1e}
+.chart-box{background:var(--ink);padding:26px 22px}
+.chart-box-title{font-size:12px;font-weight:500;color:#777;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.chart-box-sub{font-size:11px;color:#444;margin-bottom:20px}
+.chart-wrap{position:relative;height:210px}
+
+/* PRODUCTS */
+.products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#1e1e1e;border:1px solid #1e1e1e}
+.prod-card{background:var(--ink);padding:28px 24px;transition:background 0.2s}
+.prod-card:hover{background:#0f0f0f}
+.prod-cat{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.prod-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.2}
+.prod-desc{font-size:12px;color:#666;line-height:1.8;margin-bottom:16px}
+.prod-tags{display:flex;gap:8px;flex-wrap:wrap}
+.prod-tag{font-size:10px;color:#555;border:1px solid #222;padding:3px 10px;border-radius:1px}
+
+/* WEBSITES — pretext style */
+.pretext-intro{margin-bottom:48px}
+.pretext-intro p{font-size:14px;color:#666;line-height:1.9;max-width:560px}
+.pretext-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1e1e1e;border:1px solid #1e1e1e}
+.pretext-card{background:var(--ink);padding:36px 32px;text-decoration:none;display:block;transition:background 0.2s;cursor:pointer}
+.pretext-card:hover{background:#0d1208}
+.pretext-card:hover .pretext-card-title{color:var(--gold)}
+.pretext-card-eyebrow{font-family:'DM Mono',monospace;font-size:10px;color:#444;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.pretext-card-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--white);line-height:1.15;margin-bottom:14px;transition:color 0.2s}
+.pretext-card-desc{font-size:13px;color:#666;line-height:1.85;margin-bottom:24px}
+.pretext-card-url{font-family:'DM Mono',monospace;font-size:10px;color:#444;letter-spacing:0.5px;border-top:1px solid #1e1e1e;padding-top:16px;display:flex;align-items:center;justify-content:space-between}
+.pretext-card-url span{color:#333;transition:color 0.2s}
+.pretext-card:hover .pretext-card-url span{color:var(--gold)}
+.pretext-arrow{font-size:14px;color:#333;transition:color 0.2s,transform 0.2s;display:inline-block}
+.pretext-card:hover .pretext-arrow{color:var(--gold);transform:translateX(4px)}
+.pretext-tag{display:inline-block;font-size:10px;color:#555;border:1px solid #222;padding:2px 10px;border-radius:1px;margin-right:6px;margin-bottom:12px;letter-spacing:0.5px}
+
+/* EXPERIENCE */
+.timeline{position:relative;padding-left:28px;border-left:1px solid #1e1e1e}
+.t-item{position:relative;margin-bottom:48px}
+.t-item:last-child{margin-bottom:0}
+.t-dot{position:absolute;left:-35px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);background:var(--ink)}
+.t-dot.active{background:var(--gold)}
+.t-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:1px;padding:3px 10px;border:1px solid rgba(200,146,42,0.3);border-radius:1px;display:inline-block}
+.t-date.past{color:#555;border-color:#222}
+.t-role{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:3px;margin-top:10px}
+.t-org{font-size:12px;color:#555;margin-bottom:14px}
+.t-bullets{list-style:none;padding:0;margin-bottom:16px}
+.t-bullets li{font-size:13px;color:#777;line-height:1.8;padding-left:16px;position:relative;margin-bottom:4px}
+.t-bullets li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:10px;top:4px}
+.t-metrics{display:flex;gap:24px;flex-wrap:wrap}
+.t-metric-val{font-family:'DM Mono',monospace;font-size:15px;color:var(--white)}
+.t-metric-key{font-size:10px;color:#444;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.subsection-title{font-size:10px;color:#444;text-transform:uppercase;letter-spacing:2px;margin-bottom:18px}
+.edu-item{padding:18px 0;border-bottom:1px solid #141414}
+.edu-item:last-child{border-bottom:none}
+.edu-deg{font-size:14px;font-weight:500;color:var(--white);margin-bottom:3px}
+.edu-inst{font-size:12px;color:var(--gold);margin-bottom:3px}
+.edu-score{font-family:'DM Mono',monospace;font-size:11px;color:#444}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cert-item{background:#0a0a0a;border:1px solid #1a1a1a;padding:13px 15px;border-radius:1px;transition:border-color 0.2s}
+.cert-item:hover{border-color:rgba(200,146,42,0.35)}
+.cert-item.featured{grid-column:span 2;background:rgba(200,146,42,0.05);border-color:rgba(200,146,42,0.25)}
+.cert-name{font-size:13px;font-weight:500;color:var(--white);margin-bottom:2px}
+.cert-by{font-size:11px;color:#444}
+.cert-star{color:var(--gold);font-size:10px;margin-bottom:4px;letter-spacing:1px}
+.radar-wrap{position:relative;height:210px;margin-top:12px}
+.skills-group-title{font-size:10px;color:#444;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.skills-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.skill-chip{font-size:11px;color:#777;border:1px solid #1e1e1e;padding:4px 12px;border-radius:1px;transition:border-color 0.2s,color 0.2s}
+.skill-chip:hover{border-color:rgba(200,146,42,0.4);color:var(--gold)}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#1e1e1e;border:1px solid #1e1e1e}
+.proj-card{background:var(--ink);padding:26px 22px;transition:background 0.2s}
+.proj-card:hover{background:#0a0a0a}
+.proj-icon{font-family:'DM Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.proj-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:5px;line-height:1.3}
+.proj-org{font-size:10px;color:#444;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.proj-desc{font-size:12px;color:#666;line-height:1.8}
+
+/* FOOTER */
+.footer{padding:44px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.footer-brand{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--white)}
+.footer-brand span{color:var(--gold)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:12px;color:#555;text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{width:100%;font-size:10px;color:#333;margin-top:18px;padding-top:18px;border-top:1px solid #141414;letter-spacing:0.8px}
+</style>
+
+<nav class="nav">
+  <div class="nav-logo">A<span>.</span>V</div>
+  <div class="nav-links">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#products">Products</a>
+    <a href="#websites">Websites</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+  </div>
+  <a href="mailto:av008380@gmail.com" class="nav-cta">Contact</a>
+</nav>
+
+<div class="portfolio">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">
+    <div class="hero-tag-line"></div>
+    <div class="hero-tag-text">MBA · Marketing & Finance · B2B Sales & Business Development</div>
+  </div>
+  <h1>Driving Revenue<br>Through <em>Strategic</em><br>Execution.</h1>
+  <p class="hero-sub">Results-driven Business Development professional with a proven track record of generating over ₹2 Crore in revenue through strategic B2B sales, channel management, and CRM optimization.</p>
+  <div class="hero-actions">
+    <a href="mailto:av008380@gmail.com" class="btn-primary">Get in Touch</a>
+    <a href="http://www.linkedin.com/in/amitverma1999" target="_blank" class="btn-gold">LinkedIn →</a>
+    <a href="#experience" class="btn-outline">View Work History</a>
+  </div>
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-val"><span>₹</span>2Cr+</div><div class="kpi-label">Revenue Generated</div></div>
+    <div class="kpi"><div class="kpi-val">32</div><div class="kpi-label">Demat Accounts</div></div>
+    <div class="kpi"><div class="kpi-val">MBA</div><div class="kpi-label">IMT Nagpur 2025</div></div>
+    <div class="kpi"><div class="kpi-val"><span>4</span>+</div><div class="kpi-label">Product Verticals</div></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section">
+  <div class="section-header">
+    <div class="section-num">01 —</div>
+    <div class="section-title">Performance Dashboard</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="dash-cards">
+    <div class="dash-card">
+      <div class="dash-card-label">Current · K3M <span class="badge badge-live">Live</span></div>
+      <div class="dash-card-val"><span>₹</span>2,00,00,000</div>
+      <div class="dash-card-sub">7,000 units of 3M CT Tapes sold<br>Sept 2025 – Mar 2026</div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-card-label">PlanetSpark <span class="badge badge-done">Closed</span></div>
+      <div class="dash-card-val"><span>₹</span>3,20,000</div>
+      <div class="dash-card-sub">EdTech course sales · Full lifecycle<br>June – July 2025</div>
+    </div>
+    <div class="dash-card">
+      <div class="dash-card-label">HappEquity <span class="badge badge-done">Closed</span></div>
+      <div class="dash-card-val"><span>₹</span>2,00,000</div>
+      <div class="dash-card-sub">Mutual funds & insurance products<br>Apr – May 2024</div>
+    </div>
+  </div>
+  <div class="charts-grid">
+    <div class="chart-box">
+      <div class="chart-box-title">Revenue by role</div>
+      <div class="chart-box-sub">Total career revenue breakdown</div>
+      <div class="chart-wrap"><canvas id="pieChart"></canvas></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">K3M sales trajectory</div>
+      <div class="chart-box-sub">Cumulative revenue — Sept 2025 to Mar 2026</div>
+      <div class="chart-wrap"><canvas id="lineChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="section">
+  <div class="section-header">
+    <div class="section-num">02 —</div>
+    <div class="section-title">Product Expertise</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="products-grid">
+    <div class="prod-card">
+      <div class="prod-cat">Road Safety · Visibility</div>
+      <div class="prod-name">3M Retro Reflective Tapes</div>
+      <div class="prod-desc">Specialized sales of 3M CT retroreflective tapes for commercial vehicle marking, regulatory compliance, and road safety. Closed 7,000+ units with fleet operators and body manufacturers.</div>
+      <div class="prod-tags"><span class="prod-tag">B2B</span><span class="prod-tag">Fleet Operators</span><span class="prod-tag">Compliance</span><span class="prod-tag">₹2 Cr Revenue</span></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-cat">Road Safety · Signage</div>
+      <div class="prod-name">Signboards & Road Furniture</div>
+      <div class="prod-desc">Experience in sales and project bids for highway signboards, road furniture, and traffic management infrastructure. Conducted competitive price analysis for large-scale tenders.</div>
+      <div class="prod-tags"><span class="prod-tag">Infrastructure</span><span class="prod-tag">Tenders</span><span class="prod-tag">Government B2B</span></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-cat">EdTech · Adults</div>
+      <div class="prod-name">English & Personality Development</div>
+      <div class="prod-desc">Sold online communication, spoken English, and personality development programs targeting working professionals. Managed full sales lifecycle from lead generation to enrollment closure.</div>
+      <div class="prod-tags"><span class="prod-tag">Online Courses</span><span class="prod-tag">Adults</span><span class="prod-tag">Soft Skills</span><span class="prod-tag">B2C</span></div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-cat">EdTech · Children</div>
+      <div class="prod-name">Online Learning for Kids</div>
+      <div class="prod-desc">Enrolled children aged 6–14 in structured online programs covering English fluency and communication. Guided parents through demos and enrollment decisions.</div>
+      <div class="prod-tags"><span class="prod-tag">K–8 Learning</span><span class="prod-tag">Parent Sales</span><span class="prod-tag">Demo Closures</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEBSITES — pretext style -->
+<section id="websites" class="section">
+  <div class="section-header">
+    <div class="section-num">03 —</div>
+    <div class="section-title">Websites Built</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="pretext-intro">
+    <p>Live web projects built and deployed as part of my role at K3M — covering road safety compliance tools and company presence. Each is fully functional and hosted in production.</p>
+  </div>
+  <div class="pretext-grid">
+    <a class="pretext-card" href="https://sign-eta-ten.vercel.app/" target="_blank">
+      <div class="pretext-card-eyebrow">01 &nbsp;·&nbsp; Road Safety Tool</div>
+      <div class="pretext-card-title">IRC 67:2022 Road Sign Assistant</div>
+      <div class="pretext-card-desc">An interactive compliance tool for Indian road signage. Select a design speed and the tool auto-calculates board size, shape, border width, siting distance, and retro-reflective sheeting class per IRC 67:2022 mandates — built to assist sign manufacturers and road safety professionals.</div>
+      <div>
+        <span class="pretext-tag">Compliance Tool</span>
+        <span class="pretext-tag">IRC 67:2022</span>
+        <span class="pretext-tag">Road Safety</span>
+        <span class="pretext-tag">Vercel</span>
+      </div>
+      <div class="pretext-card-url">
+        <span>sign-eta-ten.vercel.app</span>
+        <span class="pretext-arrow">→</span>
+      </div>
+    </a>
+    <a class="pretext-card" href="https://dynamic-shortbread-144b2c.netlify.app/" target="_blank">
+      <div class="pretext-card-eyebrow">02 &nbsp;·&nbsp; Company Website</div>
+      <div class="pretext-card-title">KNM Industries LLP — Corporate Site</div>
+      <div class="pretext-card-desc">Full company website for KNM Industries LLP, India's road safety and traffic infrastructure company. Covers product catalogues, project capabilities, and digital outreach — designed and deployed to support B2B lead generation and brand credibility.</div>
+      <div>
+        <span class="pretext-tag">Corporate Site</span>
+        <span class="pretext-tag">B2B</span>
+        <span class="pretext-tag">Road Infrastructure</span>
+        <span class="pretext-tag">Netlify</span>
+      </div>
+      <div class="pretext-card-url">
+        <span>dynamic-shortbread-144b2c.netlify.app</span>
+        <span class="pretext-arrow">→</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="section-header">
+    <div class="section-num">04 —</div>
+    <div class="section-title">Professional Experience</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-dot active"></div>
+      <div class="t-date">Sept 2025 — Mar 2026</div>
+      <div class="t-role">Sales & Business Development Executive</div>
+      <div class="t-org">K3M · Noida, UP</div>
+      <ul class="t-bullets">
+        <li>Generated ₹2 Crore in revenue by closing sales of 7,000 3M CT tapes, consistently exceeding targets.</li>
+        <li>Developed and deployed demo and fully functional websites to showcase project capabilities and streamline digital outreach.</li>
+        <li>Spearheaded B2B lead generation and cold-calling campaigns to identify and convert high-potential commercial accounts.</li>
+        <li>Managed channel relationships for dealers and distributors, providing product training and sales enablement tools.</li>
+        <li>Conducted functional testing for Pothera ERP software and supervised Vahansuraksha website operations.</li>
+        <li>Orchestrated technical project bids and conducted price analysis for competitive market positioning.</li>
+      </ul>
+      <div class="t-metrics">
+        <div><div class="t-metric-val">₹2 Cr</div><div class="t-metric-key">Revenue</div></div>
+        <div><div class="t-metric-val">7,000</div><div class="t-metric-key">Units Sold</div></div>
+        <div><div class="t-metric-val">2</div><div class="t-metric-key">Sites Deployed</div></div>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-date past">June – July 2025</div>
+      <div class="t-role">Business Development Trainee</div>
+      <div class="t-org">PlanetSpark · Gurugram, HR</div>
+      <ul class="t-bullets">
+        <li>Secured ₹3,20,000 in revenue within two months managing the full sales lifecycle for educational courses.</li>
+        <li>Nurtured prospects via multi-channel outreach — WhatsApp, calls, and email — improving conversion rates.</li>
+        <li>Utilized CRM tools to track lead status and optimize pipeline visibility for a data-driven customer journey.</li>
+      </ul>
+      <div class="t-metrics">
+        <div><div class="t-metric-val">₹3.2L</div><div class="t-metric-key">Revenue</div></div>
+        <div><div class="t-metric-val">CRM</div><div class="t-metric-key">Pipeline Managed</div></div>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-date past">Apr – May 2024</div>
+      <div class="t-role">Management Intern</div>
+      <div class="t-org">Happequity Investments & Finance · Delhi</div>
+      <ul class="t-bullets">
+        <li>Exceeded sales targets closing ₹2,00,000 in mutual funds and insurance products.</li>
+        <li>Performed quantitative portfolio analysis to provide tailored investment advice to HNI clients.</li>
+        <li>Opened 32 Demat accounts via Angel One through referrals and direct sales.</li>
+        <li>Boosted digital engagement by 16% through targeted content creation and market research.</li>
+      </ul>
+      <div class="t-metrics">
+        <div><div class="t-metric-val">₹2.0L</div><div class="t-metric-key">Revenue</div></div>
+        <div><div class="t-metric-val">32</div><div class="t-metric-key">Demat Accounts</div></div>
+        <div><div class="t-metric-val">+16%</div><div class="t-metric-key">Engagement</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="section-header">
+    <div class="section-num">05 —</div>
+    <div class="section-title">Skills & Credentials</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div>
+      <div class="subsection-title" style="margin-top:0">Education</div>
+      <div class="edu-item"><div class="edu-deg">MBA — Marketing & Finance</div><div class="edu-inst">IMT Nagpur · 2023 – 2025</div><div class="edu-score">72.00%</div></div>
+      <div class="edu-item"><div class="edu-deg">B.Com (General)</div><div class="edu-inst">MLNCE, Delhi University · 2017 – 2020</div><div class="edu-score">63.48%</div></div>
+      <div class="edu-item"><div class="edu-deg">XII — CBSE</div><div class="edu-inst">R.L.B School, Lucknow · 2016 – 2017</div><div class="edu-score">85.80%</div></div>
+      <div class="edu-item"><div class="edu-deg">X — ICSE</div><div class="edu-inst">Regency Public School, Sitapur · 2014 – 2015</div><div class="edu-score">63.67%</div></div>
+      <div class="subsection-title">Core Competencies</div>
+      <div class="radar-wrap"><canvas id="radarChart"></canvas></div>
+    </div>
+    <div>
+      <div class="subsection-title" style="margin-top:0">Technical & Functional Skills</div>
+      <div class="skills-group-title">Technical</div>
+      <div class="skills-row">
+        <span class="skill-chip">HTML/CSS</span><span class="skill-chip">Advanced Excel</span><span class="skill-chip">Power BI</span><span class="skill-chip">SQL</span><span class="skill-chip">HubSpot CRM</span><span class="skill-chip">Salesforce</span>
+      </div>
+      <div class="skills-group-title">Functional</div>
+      <div class="skills-row">
+        <span class="skill-chip">Financial Modeling</span><span class="skill-chip">DCF Valuation</span><span class="skill-chip">B2B Sales</span><span class="skill-chip">Market Analysis</span><span class="skill-chip">Negotiation</span><span class="skill-chip">Channel Management</span>
+      </div>
+      <div class="subsection-title">Certifications</div>
+      <div class="cert-grid">
+        <div class="cert-item featured"><div class="cert-star">★ FEATURED</div><div class="cert-name">McKinsey Forward Program</div><div class="cert-by">Foundational Skills for the Future of Work</div></div>
+        <div class="cert-item"><div class="cert-name">Financial Modeling</div><div class="cert-by">Finance Veda</div></div>
+        <div class="cert-item"><div class="cert-name">Equity Research</div><div class="cert-by">Finance Veda</div></div>
+        <div class="cert-item"><div class="cert-name">Digital Marketing</div><div class="cert-by">Great Learning</div></div>
+        <div class="cert-item"><div class="cert-name">Power BI & Excel</div><div class="cert-by">Simplilearn</div></div>
+        <div class="cert-item"><div class="cert-name">Lean Six Sigma</div><div class="cert-by">Foundation Level</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="section-header">
+    <div class="section-num">06 —</div>
+    <div class="section-title">Projects & Leadership</div>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card"><div class="proj-icon">01 / Finance</div><div class="proj-title">Equity Research Analysis</div><div class="proj-org">Finance Veda</div><div class="proj-desc">Analyzed financial data for the alcohol industry; built intrinsic share valuation models using DCF and Relative Valuation techniques.</div></div>
+    <div class="proj-card"><div class="proj-icon">02 / Strategy</div><div class="proj-title">"RangAroma" GTM Plan</div><div class="proj-org">IMT Nagpur · Marketing</div><div class="proj-desc">Developed the RangAroma product line and pricing strategy for Elica Kitchen Chimneys targeting Indian consumers.</div></div>
+    <div class="proj-card"><div class="proj-icon">03 / Leadership</div><div class="proj-title">Gym Committee & Monoliths Society</div><div class="proj-org">IMT Nagpur</div><div class="proj-desc">Managed procurement budgets for the Gym Committee and served as Marketing Lead for the Monoliths Society.</div></div>
+    <div class="proj-card"><div class="proj-icon">04 / Events</div><div class="proj-title">MUN & TEDx Coordination</div><div class="proj-org">IMT Nagpur</div><div class="proj-desc">Facilitated global diplomacy simulations for MUN and coordinated logistics for TEDx events at the institution.</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-brand">Amit <span>Verma</span></div>
+  <div class="footer-links">
+    <a href="mailto:av008380@gmail.com">av008380@gmail.com</a>
+    <a href="tel:9838714622">+91 98387 14622</a>
+    <a href="http://www.linkedin.com/in/amitverma1999" target="_blank">linkedin.com/in/amitverma1999 →</a>
+  </div>
+  <div class="footer-copy">© 2025 Amit Verma · MBA Marketing & Finance · IMT Nagpur · Noida, UP</div>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const GOLD='#c8922a',TEXT='#666',GRID='#141414';
+Chart.defaults.color=TEXT;Chart.defaults.borderColor=GRID;Chart.defaults.font.family='DM Sans';
+
+new Chart(document.getElementById('pieChart'),{
+  type:'doughnut',
+  data:{labels:['K3M LLP (₹2 Crore)','PlanetSpark (₹3.2L)','HappEquity (₹2L)'],datasets:[{data:[20000000,320000,200000],backgroundColor:[GOLD,'#3a3a3a','#222'],borderWidth:0,hoverOffset:4}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,pointStyle:'circle',padding:12,color:'#666',font:{size:11}}},tooltip:{callbacks:{label:ctx=>' ₹'+ctx.raw.toLocaleString('en-IN')}}}}
+});
+
+new Chart(document.getElementById('lineChart'),{
+  type:'line',
+  data:{labels:['Sept','Oct','Nov','Dec','Jan','Feb','Mar'],datasets:[{label:'₹ Lakhs',data:[25,55,90,130,160,185,200],borderColor:GOLD,backgroundColor:'rgba(200,146,42,0.07)',fill:true,tension:0.3,pointRadius:4,pointBackgroundColor:GOLD,pointBorderWidth:0}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' ₹'+ctx.raw+'L'}}},scales:{y:{beginAtZero:true,grid:{color:'#111'},ticks:{color:'#444',font:{size:10}},title:{display:true,text:'Revenue (Lakhs)',color:'#444',font:{size:10}}},x:{grid:{display:false},ticks:{color:'#444',font:{size:10}}}}}
+});
+
+new Chart(document.getElementById('radarChart'),{
+  type:'radar',
+  data:{labels:['Sales','Financial Modeling','CRM Tools','Data / BI','Digital Mktg','Strategy'],datasets:[{data:[9,8,7,8,7,8],backgroundColor:'rgba(200,146,42,0.1)',borderColor:GOLD,pointBackgroundColor:GOLD,pointRadius:3,borderWidth:1.5}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{angleLines:{color:'#1a1a1a'},grid:{color:'#1a1a1a'},pointLabels:{color:'#666',font:{size:10}},ticks:{display:false},suggestedMin:0,suggestedMax:10}}}
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
